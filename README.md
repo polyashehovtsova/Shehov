@@ -1,19 +1,23 @@
-# Стартовый проект · Техническая грамотность
+# ExoVet
 
-Это содержимое GitHub template для индивидуального проекта по силлабусу. Работает без базы и ключей. Здесь намеренно нет готовой фичи, авторизации и LLM: их вы создаёте на занятиях.
+Учебный веб-проект для поиска ветеринаров для экзотических питомцев. На главной открыт каталог вымышленных специалистов с фильтром.
 
-## Первые пять минут
-Node 24 LTS и git. Нажмите Use this template → создайте свой репозиторий. Склонируйте его, перейдите в папку:
+## Локальный запуск
 
-```text
+Понадобятся Git и Node.js **24 LTS**. Проверьте, что `node -v` начинается с `v24.`. npm входит в установку Node.js.
+
+```sh
+git clone https://github.com/polyashehovtsova/Shehov.git
+cd Shehov
 npm ci
 npm run dev
 ```
 
-Откройте адрес из терминала (обычно http://localhost:3000). PowerShell: при блокировке npm.ps1 используйте npm.cmd. Для Git откройте второй терминал. Измените заголовок в app/page.tsx и цвет --color-primary в app/globals.css руками.
+Откройте [http://localhost:3000](http://localhost:3000) или адрес, указанный в терминале. Для первого запуска достаточно файлов репозитория. В PowerShell при блокировке `npm.ps1` используйте `npm.cmd ci` и `npm.cmd run dev`.
 
 ## Проверки
-```text
+
+```sh
 npm run typecheck
 npm test
 npm run build
@@ -21,18 +25,15 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-CI запускает эти же проверки на push/PR. E2E поднимает свой сервер на 3100. Smoke-тест — пример инструмента, не закрывает будущий сценарий КТ-4.
+При блокировке `npx.ps1` используйте `npx.cmd playwright install chromium`. Playwright запускает отдельный сервер на порту 3100. GitHub Actions прогоняет проверки при push и pull request.
 
-## Карта
-- app/page.tsx — старт; app/api/health/route.ts — серверный маршрут для Network.
-- components/course-card.tsx — компонент с props для МЗ-2, не button.tsx.
-- components/ui/button.tsx — локальная адаптация shadcn/ui на Radix с asChild.
-- app/globals.css — токены Tailwind 4 через @theme.
-- PRODUCT.md, CLAUDE.md, DESIGN.md, DECISIONS.md — заполнить под свой продукт.
-- tests/unit и tests/e2e, .github/workflows/ci.yml — работающие примеры проверок.
-- docs и supabase/migrations — заготовки следующей работы.
+## Файлы проекта
 
-## Путь по курсу
-Пара 1: запуск и PRODUCT. Пара 2: свои правила, спецификация/план/фича/коммит, git revert и решения. Пары 3–4: экраны и свой UI-kit. Пары 5–6: схема, CRUD, роли, RLS, аудит. Пары 7–8: сценарные тесты, PR, деплой/откат/мониторинг. Пары 9–10: LLM/evals и передача.
-
-Не коммитить реальные .env, ключи и тестовые пароли. .env.example содержит только имена. Публикация репозитория на GitHub не заменяет деплой на Vercel. Баллы и сроки — по выданному силлабусу.
+- `app/page.tsx` — главная страница с каталогом.
+- `components/doctor-search.tsx` — данные врачей, фильтр и карточки.
+- `app/api/health/route.ts` — серверный маршрут для проверки запуска.
+- `components/course-card.tsx` — исходный пример компонента для МЗ‑2.
+- `components/ui/button.tsx` — локальный компонент на Radix Slot.
+- `app/globals.css` — токены оформления Tailwind.
+- `PRODUCT.md`, `CLAUDE.md`, `DESIGN.md`, `DECISIONS.md` — продукт, правила, дизайн и журнал решений.
+- `docs/specs/doctor-search.md` — спецификация и план первой фичи.

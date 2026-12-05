@@ -1,7 +1,7 @@
 # Правила проекта ExoVet
 
 Продукт — ExoVet, агрегатор ветеринаров для рептилий, птиц и грызунов; описан в PRODUCT.md.
-Стек: Next.js 16 App Router, React 19, TypeScript 5, Tailwind 4, shadcn/ui-style Button на Radix Slot. Точные версии фиксирует package-lock.json.
+Стек: Node.js 24 LTS, Next.js 16.4.6 (App Router), React 19.2.0, TypeScript 5.9.3, Tailwind CSS 4.3.5, локальный Button в стиле shadcn/ui на Radix Slot 1.2.3. Тесты: Vitest 4.1.12 и Playwright 1.65.0.
 Команды: npm run dev; npm run typecheck; npm test; npm run test:e2e; npm run build.
 До выполнения покажи файлы, команды и проверки; дождись утверждения плана. Спецификацию и план сохранить в docs/specs, решение — в DECISIONS.md в том же коммите, что фича.
 Коммиты делает человек: feat/fix/refactor/docs, в теле «Зачем».

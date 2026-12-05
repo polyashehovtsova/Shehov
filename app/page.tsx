@@ -1,40 +1,15 @@
-import { CourseCard } from "@/components/course-card";
-import { Button } from "@/components/ui/button";
+import { DoctorSearch } from "@/components/doctor-search";
+
 export default function Home() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
-      <p className="text-caption font-semibold text-primary">
-        ТЕХНИЧЕСКАЯ ГРАМОТНОСТЬ · СТАРТОВЫЙ ПРОЕКТ
+      <p className="text-caption font-semibold text-primary">ExoVet</p>
+      <h1 className="mt-3 text-display font-semibold">Поиск врача</h1>
+      <p className="mt-4 max-w-xl text-body text-secondary">
+        Выберите специализацию ветеринара для своего питомца. Имена и описания
+        в каталоге вымышлены.
       </p>
-      <h1 className="mt-5 text-display font-semibold">Мой цифровой продукт</h1>
-      <p className="mt-5 max-w-2xl text-body text-secondary">
-        Проект запущен. Здесь появится ваш продукт: начните с идеи, прочитайте
-        структуру и измените заголовок руками.
-      </p>
-      <section
-        className="mt-10 grid gap-5 sm:grid-cols-2"
-        aria-label="Примеры компонентов"
-      >
-        <CourseCard
-          title="Компонент с props"
-          caption="Найдите title, caption, available и compact в исходнике."
-        />
-        <CourseCard
-          title="Другой вариант"
-          caption="Вариант карточки без доступных мест."
-          available={false}
-          compact
-        />
-      </section>
-      <div className="mt-8">
-        <Button asChild>
-          <a href="/api/health">Проверить серверный маршрут</a>
-        </Button>
-      </div>
-      <p className="mt-8 text-caption text-secondary">
-        Для первого запуска база и ключ модели не нужны. PRODUCT.md, CLAUDE.md и
-        DECISIONS.md заполняются на занятиях.
-      </p>
+      <DoctorSearch />
     </main>
   );
 }
