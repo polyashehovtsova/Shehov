@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("владелец видит врачей и может фильтровать каталог", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/doctors");
   await expect(page.getByRole("heading", { name: "Поиск врача" })).toBeVisible();
 
   const doctors = page.getByRole("listitem");

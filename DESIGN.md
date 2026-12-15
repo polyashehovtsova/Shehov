@@ -92,3 +92,15 @@
 | `--background-image-fade-records` | linear-gradient(var(--color-canvas), var(--color-records)) | Градиенты / Питомцы и медкарта |
 | `--background-image-fade-topics` | linear-gradient(var(--color-canvas), var(--color-topics)) | Градиенты / Обсуждения |
 | `--background-image-fade-button` | linear-gradient(var(--color-primary-hover), var(--color-primary)) | Градиенты / Кнопка и тёмная навигация |
+
+## Главная по исходным фреймам
+
+[Без трекеров](https://www.figma.com/design/qXTSPkqrTBbUzUhhJs9VoS/ExoVet?node-id=666-2625) и [с трекерами](https://www.figma.com/design/qXTSPkqrTBbUzUhhJs9VoS/ExoVet?node-id=670-3591). Сохраняем одну колонку. Единица --u равна ширине контейнера, делённой на 513, максимум 1 px. Размеры и интервалы в app/home.css следуют координатам этих фреймов. Системное время и индикаторы устройства оставляем браузеру и ОС. На широких экранах выравниваем приложение по центру.
+
+| Токен | Значение | Источник |
+| --- | --- | --- |
+| --color-food-light / --color-food-bright | #FFE9D6 / #FF9D58 | Градиент активной кнопки главной |
+| --color-pet-glass | Белый 70% | Адаптация матового фона карточек для браузера |
+| --color-pet-shadow | #7F461322 | Мягкая тень под гекконом |
+| --shadow-pet-raised | Внутренний блик и тень | Упрощение эффектов круглых кнопок |
+| --text-pet-min / --text-pet-copy-min / --text-pet-tile-min | 10 / 12 / 9 px | Ограничение уменьшения подписей, текста и меток на узких экранах |
