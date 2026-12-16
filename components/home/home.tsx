@@ -56,7 +56,7 @@ function TrackerPanel({ selected, edit }: { selected: string[]; edit: () => void
       <div><Badge icon="food"/><Badge icon="weight"/><Badge icon="skin"/></div>
       <h2>Трекеров пока нет</h2>
       <p>Добавьте трекер — мы напомним о кормлении, взвешивании и линьке</p>
-      <button onClick={edit}>Добавить трекер</button>
+      <button onClick={edit}>Начать отслеживание</button>
     </section>
   );
   return (
