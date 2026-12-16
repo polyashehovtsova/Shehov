@@ -269,7 +269,7 @@ function Dashboard({ uid, db }: { uid: string; db: SupabaseClient }) {
   async function schedule(data: FormData, id?: string) {
     const starts_at = futureTime(field(data, "time"));
     if (!starts_at) {
-      fail("Выберите дату и время в будущем.");
+      fail("Выберите время в будущем. При переводе часов некоторые значения недоступны.");
       return;
     }
     if (id) return change(id, { starts_at }, "Время приёма изменено");

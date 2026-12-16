@@ -1,0 +1,40 @@
+Локальная проверка до исправления, Node v26.13.1
+Коммит 396a5755f6eeb321aa58f43137db4d0ad91eba5f
+Копия через git checkout-index, индекс совпадает с HEAD. Зависимости из рабочей папки.
+node ../../node_modules/vitest/vitest.mjs run
+
+ RUN  v4.1.12 .
+
+ ❯ tests/unit/local-time.test.ts (1 test | 1 failed) 104ms
+   × при переводе часов нельзя незаметно сдвинуть приём на час 103ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/local-time.test.ts > при переводе часов нельзя незаметно сдвинуть приём на час
+AssertionError: expected [ '2027-03-28T00:30:00.000Z', …(2) ] to deeply equal [ '2027-03-28T00:30:00.000Z', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "2027-03-28T00:30:00.000Z",
+-   null,
++   "2027-03-28T01:30:00.000Z",
+    "2027-03-28T01:30:00.000Z",
+  ]
+
+ ❯ tests/unit/local-time.test.ts:18:30
+     16|     { encoding: "utf8", env: { ...process.env, TZ: "Europe/Berlin" } },
+     17|   );
+     18|   expect(JSON.parse(result)).toEqual([
+       |                              ^
+     19|     "2027-03-28T00:30:00.000Z",
+     20|     null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 5 passed (6)
+   Start at  16:44:58
+   Duration  429ms (transform 134ms, setup 0ms, import 275ms, tests 126ms, environment 0ms)
