@@ -1,5 +1,17 @@
 export function futureTime(value: string, now = Date.now()) {
   const date = new Date(value);
+  // Date может сдвинуть время из пропущенного часа при переходе на летнее время.
+  const local = /^(\d{4,})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?$/.exec(value);
+  if (local) {
+    const fields = [
+      date.getFullYear(),
+      date.getMonth() + 1,
+      date.getDate(),
+      date.getHours(),
+      date.getMinutes(),
+    ];
+    if (fields.some((part, i) => part !== Number(local[i + 1]))) return null;
+  }
   return Number.isFinite(date.getTime()) &&
     date.getTime() > now &&
     date.getSeconds() === 0 &&
