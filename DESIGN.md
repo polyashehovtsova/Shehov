@@ -114,3 +114,11 @@
 | --color-topic-selected | #DDE8CB | Герпетология · Питание |
 | --color-topic-active | #98BA64 | Активная вкладка обсуждений |
 | --color-topic-rule | #D9E1D0 | Разделитель обсуждений |
+
+## Профиль врача
+
+[Профиль](https://www.figma.com/design/qXTSPkqrTBbUzUhhJs9VoS/ExoVet?node-id=666-2002) и [чат](https://www.figma.com/design/qXTSPkqrTBbUzUhhJs9VoS/ExoVet?node-id=666-2072) используют bg-fade-doctors. Показатели расположены в три колонки. Кнопка чата вынесена из прокручиваемой области для видимости на коротких экранах.
+
+| Токен | Значение | Стиль в UI-kit |
+| --- | --- | --- |
+| --color-doctor-active | #CEB4F3 | Градиент иконки «Врачи», нижняя точка |

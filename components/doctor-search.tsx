@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const doctors = [
@@ -61,7 +62,7 @@ export function DoctorSearch() {
             key={doctor.id}
             className="rounded-card border border-line bg-surface p-5 shadow-card"
           >
-            <h3 className="text-body font-semibold">{doctor.name}</h3>
+            <h3 className="text-body font-semibold">{doctor.id === "sokolova" ? <Link className="underline" href="/doctors/sokolova">{doctor.name}</Link> : doctor.name}</h3>
             <p className="mt-2 text-body text-primary">{doctor.specialty}</p>
             <p className="mt-1 text-caption text-secondary">{doctor.animals}</p>
           </li>

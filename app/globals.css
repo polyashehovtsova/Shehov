@@ -112,3 +112,6 @@ label { display: block; }
   --color-topic-active: #98BA64;
   --color-topic-rule: #D9E1D0;
 }
+@theme static {
+  --color-doctor-active: #CEB4F3;
+}

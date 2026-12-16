@@ -122,7 +122,7 @@ export function Discussions({state}:{state:string}) {
             <Person name={doctor} time="Герпетолог"/>
             <span className="tag">Ответ врача</span>
             <p className="my-3">Расскажите, когда Бублик полинял и как изменился его аппетит. Эти наблюдения пригодятся на осмотре.</p>
-            <button className={primary} onClick={()=>setPanel("Профиль врача")}>Профиль врача</button>
+            <Link className={primary+" inline-block"} href="/doctors/sokolova?from=thread">Профиль врача</Link>
           </article>}
           {(comments[thread.id]??[]).map(([name,time,body],i)=><article className="post" key={i}>
             <Person name={name} time={time}/><p className="my-2">{body}</p>
@@ -180,7 +180,6 @@ export function Discussions({state}:{state:string}) {
         {invalid && <p role="alert">Заполните заголовок и вопрос</p>}
         <button className={primary}>Создать ветку</button>
       </form>}
-      {panel==="Профиль врача" && <><Person name={doctor} time="Герпетолог"/><p className="mt-3">Специализация — рептилии</p></>}
       {panel==="Профиль" && <p>Поля · владелец питомцев</p>}
       {panel==="Питомцы" && <Link href="/">Бублик и Плюша · Перейти к трекерам →</Link>}
     </dialog>
