@@ -21,8 +21,6 @@ function Chat({state, open, fromThread}: {state:string; fromThread:boolean; open
   const history = useRef<HTMLDivElement>(null);
   const [messages,setMessages] = useState<string[]>(state==="chat-success" ? ["Спасибо! Подойдёт завтра."] : []);
   const [error,setError] = useState(state==="chat-error");
-  const [slot,setSlot] = useState("");
-  const [editing,setEditing] = useState(false);
   return <>
     <header className="gap-3">
       <Link className="round" aria-label="К профилю врача" href={fromThread ? "?state=success&from=thread" : "?state=success"}>←</Link>
@@ -34,22 +32,9 @@ function Chat({state, open, fromThread}: {state:string; fromThread:boolean; open
       <div className="mx-auto w-fit rounded-pill bg-muted px-4 py-1 text-caption">Сегодня</div>
       {conversation.map((line,i)=><p key={line} className={i%2 ? "bubble outgoing":"bubble"}>{line}</p>)}
       <section className="bubble">
-        <h2 className="text-action">{slot ? "Запись на осмотр" : "Осмотр у герпетолога"}</h2>
-        <p className="mb-2">Завтра, {slot || "14:00"} · от 2000 ₽</p>
-        {editing ? <form onSubmit={e=>{
-          e.preventDefault();
-          setSlot(String(new FormData(e.currentTarget).get("time")));setEditing(false);
-        }}>
-          <label>Время приёма<select name="time" defaultValue={slot || "14:00"}>
-            {["14:00","15:30","17:00"].map(value=><option key={value}>{value}</option>)}
-          </select></label>
-          <p className="my-2 text-caption">Учебная запись. Данные не отправляются в клинику.</p>
-          <button className={primary}>Подтвердить время</button>
-          <button className="w-full py-2" onClick={()=>setEditing(false)} type="button">Назад</button>
-        </form> : <>
-          {slot && <p role="status" className="mb-2 text-success">Учебная запись подтверждена</p>}
-          <button className={primary} onClick={()=>setEditing(true)}>{slot ? "Изменить время" : "Записаться"}</button>
-        </>}
+        <h2 className="text-action">Осмотр у герпетолога</h2>
+        <p className="my-2">Выберите питомца и время приёма. Учебная запись не передаётся в клинику.</p>
+        <Link className={primary} href="/appointments">Записаться</Link>
       </section>
       {messages.map((line,i)=><p key={i} className="bubble outgoing">{line}</p>)}
     </div>

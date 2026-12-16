@@ -176,10 +176,10 @@ export function Home({ state }: { state: string }) {
           <label>Кличка геккона<input name="name" required pattern=".*\S.*" maxLength={24} className="mb-4 mt-2"/></label>
           <button className={action}>Добавить</button>
         </form>}
-        {panel === "Профиль" && <p>Поля · владелец питомцев</p>}
+        {panel === "Профиль" && <Link className={action} href="/appointments">Мои приёмы и вход</Link>}
         {panel === "Меню" && <div className="grid gap-4">
           <button onClick={() => setPanel("Питомцы")}>Мои питомцы</button>
-          <Link className={action} href="/doctors">Найти врача</Link>
+          <Link className={action} href="/appointments">Мои приёмы</Link><Link className={action} href="/doctors">Найти врача</Link>
         </div>}
       </dialog>
     </main>
