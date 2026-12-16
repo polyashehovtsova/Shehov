@@ -1,0 +1,74 @@
+@reference "../globals.css";
+
+.discussions {
+  --btn-light:var(--color-topics);
+  --btn-dark:var(--color-topic-active);
+  background:var(--background-image-fade-topics);
+}
+.discussions .pet-screen {
+  background:var(--background-image-fade-topics);
+  height:100dvh;
+  min-height:0;
+  gap:var(--spacing-gap-8);
+  font-size:var(--text-body);
+}
+.discussions .pet-nav {
+  background-image:url(/images/forum-bar.svg);
+  flex-shrink:0;
+}
+.discussions .pet-nav img[src*="home"], .discussions .pet-nav span img {filter:invert(1)}
+.discussions h1 {font-size:min(var(--text-display),7cqw)}
+.discussions small {font-size:var(--text-caption); color:var(--color-secondary);}
+.discussions .avatar,.person > span {
+  @apply grid size-10 place-items-center rounded-pill bg-surface shrink-0 text-action shadow-card;
+}
+.discussions .segments { @apply grid grid-cols-2 rounded-pill p-1 bg-surface; }
+.segments button { @apply rounded-pill py-2 text-action; }
+.segments [aria-pressed=true],.topic-modal .filter[aria-pressed=true] {background:var(--color-topic-selected)}
+.discussions .tools { @apply flex items-center gap-2; }
+.tools > button {flex-shrink:0}
+.discussions .feed {
+  @apply grow min-h-0 overflow-y-auto border-y border-topic-rule;
+  scrollbar-width:none;
+  overflow-wrap:anywhere;
+}
+.discussions .post,.discussions .expert {
+  @apply block relative w-full text-left py-4 pl-14 pr-1 border-b border-topic-rule;
+}
+.discussions .expert { @apply rounded-card bg-surface/80 pr-4 ml-0; }
+.discussions .person { @apply flex gap-2 items-center flex-wrap mb-2; }
+.person > span { @apply absolute left-1 top-4 bg-topic-selected text-success; }
+.topic-modal .person > span { @apply static; }
+.expert .person > span { @apply bg-muted text-habitat; }
+.discussions .tag { @apply inline-block rounded-pill text-caption px-3 py-1 bg-topic-selected text-success; }
+.discussions .pet-photo {
+  @apply flex items-center justify-between pl-4 mt-3 rounded-control bg-muted text-caption;
+}
+.discussions .pet-photo:has(img[src*="bublik"]) { @apply bg-home; }
+.pet-photo img { @apply w-2/5 max-w-28; }
+.topic-modal {
+  @apply relative m-auto w-11/12 max-w-md rounded-card bg-tile text-ink p-5 overflow-y-auto;
+  max-height:92dvh;
+}
+.topic-modal::backdrop { @apply bg-ink/50; }
+.topic-modal .filter { @apply rounded-pill bg-surface text-caption px-3 py-2 border border-line; }
+.welcome { @apply text-center; }
+.welcome p { @apply text-secondary text-body; }
+.welcome .avatar { @apply bg-topic-selected text-success; }
+@media(min-width:600px){
+  .discussions {background:var(--color-canvas)}
+  .discussions .pet-screen {height:calc(100dvh - var(--spacing-gap-32));}
+}
+@media(max-height:540px){
+  .discussions .pet-screen {height:auto}
+}
+.topic-modal[data-sheet=true] {
+  @apply mb-0 rounded-b-none max-w-lg w-full;
+}
+.discussions .post-title {
+  font-size: max(var(--text-body),calc(19.5 * var(--u)));
+  font-weight:var(--text-subtitle--font-weight);
+}
+.discussions .post, .discussions .expert {font-size:max(var(--text-pet-copy-min),var(--copy));}
+.discussions header .avatar {width:calc(44 * var(--u));height:calc(44 * var(--u));}
+.discussions .expert .person { @apply pr-1; }

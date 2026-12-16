@@ -106,3 +106,9 @@ label { display: block; }
   --text-pet-copy-min: 12px;
   --text-pet-tile-min: 9px;
 }
+
+@theme static {
+  --color-topic-selected: #DDE8CB;
+  --color-topic-active: #98BA64;
+  --color-topic-rule: #D9E1D0;
+}

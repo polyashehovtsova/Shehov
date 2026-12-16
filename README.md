@@ -48,3 +48,22 @@ npm run test:e2e
 | Главная | Успех | http://localhost:3000/?state=success |
 
 Без параметра открывается пустое состояние. Загрузка и ошибка имитируются для демонстрации. Повтор переводит в успешное состояние. Выбор питомцев и трекеров хранится в памяти открытой страницы. Данные вымышлены. Скриншоты находятся в docs/screens/.
+
+## КТ-2 · Обсуждения
+
+| Экран | Состояние | Локальный адрес |
+| --- | --- | --- |
+| Обсуждения | Знакомство | http://localhost:3000/discussions?state=intro |
+| Обсуждения | Лента | http://localhost:3000/discussions?state=success |
+| Обсуждения | Выбор тем | http://localhost:3000/discussions?state=filters |
+| Обсуждения | По темам | http://localhost:3000/discussions?state=filtered |
+| Обсуждения | Ветка и ответ врача | http://localhost:3000/discussions?state=thread |
+| Обсуждения | Загрузка | http://localhost:3000/discussions?state=loading |
+| Обсуждения | Пустая лента | http://localhost:3000/discussions?state=empty |
+| Обсуждения | Ошибка | http://localhost:3000/discussions?state=error |
+| Ответ | Ошибка | http://localhost:3000/discussions?state=reply-error |
+| Ответ | Успех | http://localhost:3000/discussions?state=reply-success |
+| Создание ветки | Ошибка | http://localhost:3000/discussions?state=new-error |
+| Создание ветки | Успех | http://localhost:3000/discussions?state=new-success |
+
+Ветка открывается из уже загруженной ленты. У неё нет отдельного сетевого запроса. Выберите «Темы», затем «Линька» и «Показать обсуждения». Откройте вопрос о Бублике. Введите ответ и нажмите стрелку. Новые сообщения и ветки сохраняются до перезагрузки. Форма создания доступна по кнопке «Новая ветка». Данные демонстрационные.

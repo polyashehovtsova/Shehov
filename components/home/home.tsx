@@ -181,10 +181,6 @@ export function Home({ state }: { state: string }) {
           <button onClick={() => setPanel("Питомцы")}>Мои питомцы</button>
           <Link className={action} href="/doctors">Найти врача</Link>
         </div>}
-        {panel === "Обсуждения" && <>
-          <p className="mb-4">Лента обсуждений пока в разработке. Уже можно выбрать специалиста по виду питомца.</p>
-          <Link href="/doctors" className={action}>Найти врача</Link>
-        </>}
       </dialog>
     </main>
   );
