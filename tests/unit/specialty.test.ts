@@ -21,6 +21,9 @@ it("отсекает пустой ввод до обращения к модел
 });
 it("принимает направление из каталога", async () => {
   expect(await (await run("Попугай", "Орнитолог")).json()).toEqual({ specialty: "Орнитолог" });
+  expect(fetch).toHaveBeenCalledWith(expect.stringContaining("/ai/v1/chat/completions"), expect.objectContaining({
+    body: expect.stringContaining("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+  }));
 });
 it("отличает отказ от недопустимого ответа", async () => {
   const refusal = await run("???", "Отказ");

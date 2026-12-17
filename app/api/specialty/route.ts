@@ -24,15 +24,22 @@ export async function POST(req: Request) {
       method: "POST", signal,
       headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "@cf/meta/llama-3.1-8b-instruct", temperature: 0, max_tokens: 24,
+        model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", temperature: 0, max_tokens: 24,
         messages: [{ role: "system", content: prompt }, { role: "user", content: query }],
       }),
     });
-    if (!res.ok) return fail(res.status === 504 ? 504 : 502);
+    if (!res.ok) {
+      console.error("Workers AI HTTP", res.status);
+      return fail(res.status === 504 ? 504 : 502);
+    }
     const label = (await res.json()).choices?.[0]?.message?.content?.trim();
-    if (!labels.includes(label)) return fail(502);
+    if (!labels.includes(label)) {
+      console.error("Workers AI invalid label");
+      return fail(502);
+    }
     return Response.json({ specialty: label === "Отказ" ? null : label });
   } catch {
+    console.error(signal.aborted ? "Workers AI timeout" : "Workers AI request or parsing failed");
     return fail(signal.aborted ? 504 : 502);
   }
 }

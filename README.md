@@ -125,4 +125,4 @@ npx playwright test --config playwright.live.config.ts
 
 ## Подбор врача с ИИ
 
-На /doctors укажите вид питомца. Для реального ответа нужен доступ к Cloudflare Workers AI (Llama 3.1 8B Instruct). Ключ хранится только на сервере. Без доступа остаётся ручной фильтр. Состояния для демонстрации открываются по адресам /doctors?llm=loading, /doctors?llm=error и /doctors?llm=timeout. При открытии этих ссылок запрос к модели не выполняется.
+На /doctors укажите вид питомца. Для реального ответа нужен доступ к Cloudflare Workers AI (Llama 3.3 70B Instruct FP8 Fast). Ключ хранится только на сервере. Без доступа остаётся ручной фильтр. Состояния для демонстрации открываются по адресам /doctors?llm=loading, /doctors?llm=error и /doctors?llm=timeout. При открытии этих ссылок запрос к модели не выполняется.
