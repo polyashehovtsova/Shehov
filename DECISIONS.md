@@ -79,3 +79,11 @@
 В 11:17:06 МСК на Preview коммита 4fdf435 запрос GET /api/health?check=kt4 вернул HTTP 503. В Vercel Logs у маршрута /api/health появилось сообщение «EXOVET_KT4_HEALTH_FAILURE /api/health: simulated dependency failure». Источник — учебная ветка обработчика app/api/health/route.ts. Сбоя Supabase не было. После проверки убрали условие имитации и добавили тест ответа 200 с ok=true. Production в эксперименте не участвовал.
 
 [Снимок события HTTP 503 в журнале Vercel](docs/kt4-monitoring.png) · [Код проверки в коммите 4fdf435](https://github.com/polyashehovtsova/Shehov/blob/4fdf4350654dae9e181d90e89913153923f61cab/app/api/health/route.ts)
+
+### 17 декабря 2026 года — учебный откат Production
+
+Ошибку 503 воспроизвели только в Preview. В Production провели плановую проверку восстановления без имитации сбоя. Через Vercel Instant Rollback переключили shehov.vercel.app с 2b43ea1 на предыдущую рабочую сборку 3b85824. После отката GET /api/health вернул ok=true и layer=server. Эта проверка подтверждает доступность серверного маршрута и не проверяет подключение к Supabase.
+
+Через Promote вернули 2b43ea1. Vercel подтвердил публикацию, показал статус Ready для shehov.vercel.app и снова указал main как ветку для автоматических обновлений.
+
+[Откат в Vercel](docs/kt4-rollback.png) · [Ответ сервера после отката](docs/kt4-rollback-health.png)
