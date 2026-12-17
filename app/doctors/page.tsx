@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DoctorSearch } from "@/components/doctor-search";
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ llm?: string }> }) {
   return (
     <main className="mx-auto max-w-5xl px-5 py-12">
       <Link className="text-action text-primary" href="/">← Главная</Link>
@@ -10,7 +10,7 @@ export default function Home() {
         Выберите специализацию ветеринара для своего питомца. Имена и описания
         в каталоге вымышлены.
       </p>
-      <DoctorSearch />
+      <DoctorSearch demo={(await searchParams).llm} />
     </main>
   );
 }

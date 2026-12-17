@@ -1,5 +1,6 @@
 "use client";
 
+import { SpecialtyPicker } from './specialty-picker';
 import Link from "next/link";
 import { useState } from "react";
 
@@ -26,7 +27,7 @@ const doctors = [
 
 const specialties = Array.from(new Set(doctors.map((doctor) => doctor.specialty)));
 
-export function DoctorSearch() {
+export function DoctorSearch({ demo }: { demo?: string }) {
   const [specialty, setSpecialty] = useState("");
   const visibleDoctors = specialty
     ? doctors.filter((doctor) => doctor.specialty === specialty)
@@ -34,6 +35,7 @@ export function DoctorSearch() {
 
   return (
     <section className="mt-8" aria-labelledby="doctor-results">
+      <SpecialtyPicker demo={demo} choose={setSpecialty} />
       <label className="mb-2 font-semibold" htmlFor="doctor-specialty">
         Специализация
       </label>
