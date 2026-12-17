@@ -9,8 +9,9 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const query = typeof body?.query === "string" ? body.query.trim() : "";
   if (!query || query.length > 240) return fail(400);
-  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
-  if (!token) return fail(503);
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  if (!token || !account || !/^[a-f0-9]{32}$/i.test(account)) return fail(503);
   // Локальный предел на один экземпляр функции.
   if (Date.now() - windowStart >= 60000) {
     calls = 0;
@@ -19,11 +20,11 @@ export async function POST(req: Request) {
   if (++calls > 30) return fail(429);
   const signal = AbortSignal.timeout(10000);
   try {
-    const res = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+    const res = await fetch("https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/v1/chat/completions", {
       method: "POST", signal,
       headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "openai/gpt-4.1-mini", temperature: 0, max_tokens: 24,
+        model: "@cf/meta/llama-3.1-8b-instruct", temperature: 0, max_tokens: 24,
         messages: [{ role: "system", content: prompt }, { role: "user", content: query }],
       }),
     });

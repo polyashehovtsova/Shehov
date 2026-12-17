@@ -23,8 +23,8 @@ npm run dev
 | --- | --- |
 | NEXT_PUBLIC_SUPABASE_URL | Адрес проекта Supabase |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Публичный ключ клиента Supabase |
-| VERCEL_OIDC_TOKEN | Серверная авторизация Vercel AI Gateway на Vercel |
-| AI_GATEWAY_API_KEY | Альтернативный серверный ключ для локального подбора врача. Имеет приоритет над OIDC |
+| CLOUDFLARE_ACCOUNT_ID | Идентификатор аккаунта Cloudflare |
+| CLOUDFLARE_API_TOKEN | Серверный токен Workers AI |
 | CI | Playwright определяет режим CI. GitHub Actions задаёт переменную автоматически |
 | EXOVET_TEST_ACCOUNTS | Путь к локальному JSON с учебными аккаунтами для отдельного теста записи |
 
@@ -125,4 +125,4 @@ npx playwright test --config playwright.live.config.ts
 
 ## Подбор врача с ИИ
 
-На /doctors укажите вид питомца. Для реального ответа нужен доступ к Vercel AI Gateway. Ключ хранится только на сервере. Без доступа остаётся ручной фильтр. Состояния для демонстрации открываются по адресам /doctors?llm=loading, /doctors?llm=error и /doctors?llm=timeout. При открытии этих ссылок запрос к модели не выполняется.
+На /doctors укажите вид питомца. Для реального ответа нужен доступ к Cloudflare Workers AI (Llama 3.1 8B Instruct). Ключ хранится только на сервере. Без доступа остаётся ручной фильтр. Состояния для демонстрации открываются по адресам /doctors?llm=loading, /doctors?llm=error и /doctors?llm=timeout. При открытии этих ссылок запрос к модели не выполняется.

@@ -7,7 +7,8 @@ afterEach(() => {
 });
 
 function run(query: string, content: string) {
-  vi.stubEnv("AI_GATEWAY_API_KEY", "test");
+  vi.stubEnv("CLOUDFLARE_API_TOKEN", "test");
+  vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "a".repeat(32));
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ choices: [{ message: { content } }] })));
   return POST(new Request("http://localhost/api/specialty", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }),
