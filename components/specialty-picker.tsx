@@ -43,13 +43,13 @@ export function SpecialtyPicker({ demo, choose }: { demo?: string; choose: (name
 
   return (
     <form onSubmit={submit} className="mb-6 rounded-card border border-line bg-surface p-5 shadow-card">
-      <label htmlFor="animal" className="font-semibold">Какой у вас питомец?</label>
+      <label htmlFor="animal" className="font-semibold">Поможем подобрать врача</label>
       <p id="animal-note" className="my-2 text-caption text-secondary">
-        Отправим текст в ИИ для подбора врача. Укажите только вид питомца, без личных данных.
+        Укажите вид питомца или задайте вопрос о выборе врача. Текст отправим ИИ. Не вводите личные данные.
       </p>
       <div className="flex flex-wrap gap-3">
         <input id="animal" name="animal" maxLength={240} required disabled={busy}
-          aria-describedby="animal-note" placeholder="Например, геккон"
+          aria-describedby="animal-note" placeholder="К кому записать геккона?"
           className="min-w-0 flex-1 basis-56 rounded-xl border border-line px-3 py-2" />
         <button type="submit" disabled={busy} className="rounded-full border border-primary px-5 py-2 font-semibold text-primary disabled:opacity-60">
           {busy ? "Ищем…" : "Подобрать с ИИ"}
